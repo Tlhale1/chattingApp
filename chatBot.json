@@ -1,0 +1,106 @@
+{
+  "project": "Chat Application",
+  "classes": [
+    {
+      "name": "Main",
+      "fields": [],
+      "methods": [
+        "main(String[] args)"
+      ],
+      "description": "Entry point of the program. Creates ChatApp and displays menu."
+    },
+    {
+      "name": "ChatApp",
+      "fields": {
+        "registeredUser": "String",
+        "registeredPassword": "String",
+        "registeredName": "String",
+        "registeredSurname": "String",
+        "registeredCellNumber": "String",
+        "currentRecipientName": "String",
+        "senderName": "String",
+        "messageManager": "MessageManager",
+        "totalMessagesSentAccumulator": "int"
+      },
+      "methods": [
+        "checkCapitalizedInput(String input, String fieldName)",
+        "registerUser()",
+        "logIn()",
+        "sendMessage()",
+        "viewMessages()",
+        "searchMenu()",
+        "deleteMessageMenu()"
+      ]
+    },
+    {
+      "name": "Validation",
+      "methods": [
+        "checkUsername(String username)",
+        "checkPassword(String password)",
+        "checkCellPhoneNumber(String cellphone)"
+      ]
+    },
+    {
+      "name": "MessageManager",
+      "fields": {
+        "sentMessages": "Message[] (size 100)",
+        "disregardedMessages": "Message[] (size 100)",
+        "storedMessages": "Message[] (size 100)",
+        "messageIDs": "String[]",
+        "messageHashes": "String[]",
+        "sentCount": "int",
+        "storedCount": "int",
+        "disregardCount": "int",
+        "totalMessageCount": "int",
+        "uniqueMessageIDSet": "HashSet<String>"
+      },
+      "methods": [
+        "addMessage(Message msg)",
+        "createMessageId()",
+        "createMessageHash(String id, int messageNumber, String message)",
+        "displayReport()",
+        "printSentMessages(String senderInfo)",
+        "printStoredMessages(String currentRecipientName)",
+        "printDisregardedMessages()",
+        "getLongestSentMessage()",
+        "searchByID(String id, String currentRecipientName)",
+        "searchByRecipient(String recipient)"
+      ],
+      "innerClass": {
+        "name": "Message",
+        "fields": {
+          "recipient": "String",
+          "message": "String",
+          "flag": "String",
+          "messageID": "String",
+          "messageHash": "String"
+        },
+        "methods": [
+          "getRecipient()",
+          "getMessage()",
+          "getFlag()",
+          "getMessageID()",
+          "getMessageHash()",
+          "setMessageID(String id)",
+          "setMessageHash(String hash)"
+        ]
+      }
+    },
+    {
+      "name": "ChatAppNGTest",
+      "fields": {
+        "manager": "MessageManager"
+      },
+      "methods": [
+        "setUpMethod()",
+        "findMessageByContent(String content, Message[])",
+        "testCreateMessageId()",
+        "testCreateMessageHash()",
+        "testGetLongestSentMessage()",
+        "testSearchByRecipient()",
+        "testSearchByID()",
+        "testDeleteMessage()"
+      ]
+    }
+  ]
+}
